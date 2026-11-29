@@ -1,7 +1,7 @@
 # 📘 The CFO Capital Protection Playbook
 ### Eliminating the "404 Ad Tax," Insulating Blended MER, and Recovering Lost EBITDA
 **Prepared by:** 404 Killer App / DevRevIQ LLC  
-**Executive Contact:** Dale Johnson, Founder & CEO | `(435) 962-4444` | `djohnson@404killer.com`  
+**Executive Contact:** Dale Johnson, Founder & CEO | `(775) 525-6711` | `djohnson@404killer.com`  
 **Portal:** [https://404killer.com](https://404killer.com) &nbsp;|&nbsp; **Agency & Enterprise:** [https://404killer.com/agencies](https://404killer.com/agencies)
 
 ---
@@ -176,4 +176,4 @@ When evaluating software subscriptions, disciplined CFOs apply four tests: **Cos
 ---
 
 *© 2026 DevRevIQ LLC / 404 Killer App. All Rights Reserved.*  
-*`(435) 962-4444` &nbsp;|&nbsp; `djohnson@404killer.com` &nbsp;|&nbsp; [https://404killer.com](https://404killer.com)*
+*`(775) 525-6711` &nbsp;|&nbsp; `djohnson@404killer.com` &nbsp;|&nbsp; [https://404killer.com](https://404killer.com)*

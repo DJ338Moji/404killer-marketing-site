@@ -87,7 +87,7 @@ When our merchandising team archives out-of-stock SKUs or updates seasonal colle
 Deploy 404 Killer App (Revenue Shield) (https://404killer.com), an autonomous enterprise edge utility that intercepts broken catalog routes in <50ms and dynamically routes paid shoppers to live in-stock alternatives via Universal GTM Edge Tag or native platform rewrites.
 
 4. GOVERNANCE, RISK & ROI ECONOMICS:
-- Software OpEx: $299/month or $2,999/year (Instant Enterprise & Agency Sentinel Activation)
+- Software OpEx: $299/month base + 15% verified recovered sales (or $2,999/year enterprise base)
 - Implementation CapEx: $0 (2-minute plug-and-play setup, zero developer hours)
 - Security & Compliance: Zero customer PII ingested; <50ms edge execution
 - Expected Payback Period: ~${paybackHours} hours of preserved ad traffic
@@ -650,10 +650,11 @@ Approval to activate the subscription at https://404killer.com/cfo`;
               <div>
                 <div className="text-xs font-bold uppercase text-emerald-400 mb-1">Enterprise & Multi-Store (10k+ SKUs)</div>
                 <div className="text-xl font-black text-white mb-2">Enterprise & Agency Sentinel</div>
-                <div className="text-3xl font-black text-white mb-4">
+                <div className="text-3xl font-black text-white mb-1">
                   {billingCycle === 'annual' ? '$2,999' : '$299'}
-                  <span className="text-sm font-normal text-slate-400">{billingCycle === 'annual' ? ' / year' : ' / month'}</span>
+                  <span className="text-sm font-normal text-slate-400">{billingCycle === 'annual' ? ' / year base' : ' / month base'}</span>
                 </div>
+                <div className="text-xs font-bold text-emerald-400 mb-4">+ 15% Verified Recovered Revenue</div>
                 <ul className="space-y-2 text-xs text-slate-300 mb-6">
                   <li>✓ Unlimited Catalog Route Intercepts (&lt;50ms)</li>
                   <li>✓ GTM Universal Edge Tag (Magento / Adobe / BigCommerce)</li>
@@ -675,7 +676,7 @@ Approval to activate the subscription at https://404killer.com/cfo`;
           <div className="mt-8 text-xs text-slate-400">
             Questions from your Finance or Legal team? Contact Founder & CEO <strong className="text-white">Dale Johnson</strong> directly at{' '}
             <a href="mailto:djohnson@404killer.com" className="text-emerald-400 underline">djohnson@404killer.com</a> or{' '}
-            <a href="tel:+14359624444" className="text-emerald-400 underline">(435) 962-4444</a>.
+            <a href="tel:+17755256711" className="text-emerald-400 underline">(775) 525-6711</a>.
           </div>
         </div>
       </section>

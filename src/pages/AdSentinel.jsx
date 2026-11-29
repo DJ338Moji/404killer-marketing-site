@@ -103,6 +103,33 @@ export default function AdSentinel() {
       <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[650px] h-[350px] bg-cyan-500/10 blur-[150px] rounded-full pointer-events-none -z-10"></div>
       <div className="absolute top-80 right-10 w-[450px] h-[300px] bg-emerald-500/10 blur-[140px] rounded-full pointer-events-none -z-10"></div>
 
+      {/* Flagship Notice & Redirect Banner */}
+      <div className="mb-12 max-w-4xl mx-auto p-4 rounded-2xl bg-gradient-to-r from-cyan-950/80 via-slate-900/90 to-blue-950/80 border border-cyan-500/40 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center shrink-0">
+            <Zap className="w-5 h-5 text-cyan-400" />
+          </div>
+          <div>
+            <div className="text-sm font-bold text-white flex items-center gap-2">
+              AdSentinel AI™ Has Spun Out Into A Dedicated Enterprise Domain
+              <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">FLAGSHIP LIVE</span>
+            </div>
+            <div className="text-xs text-slate-300">
+              For enterprise wrapper recovery, pre-DOM edge injection, and dual-patent documentation, visit our standalone site.
+            </div>
+          </div>
+        </div>
+        <a
+          href="https://adsentinelai.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="whitespace-nowrap px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-md shrink-0"
+        >
+          <span>Visit AdSentinelAI.com</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </a>
+      </div>
+
       {/* Hero Badge */}
       <div className="text-center max-w-4xl mx-auto mb-16">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-xs font-bold uppercase tracking-widest text-cyan-400 mb-5 shadow-sm">
@@ -135,17 +162,10 @@ export default function AdSentinel() {
               <span>U.S. Patent 11,805,132 B2</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>{' '}
-            (Granted Oct 31, 2023)
+            (Oct 31, 2023) &amp; <span className="text-emerald-400 font-bold">U.S. Patent Pending (App. Ser. No. 64/205,414)</span>
           </span>
           <span className="hidden sm:inline-block text-slate-600">|</span>
-          <a
-            href="https://patents.google.com/patent/US11805132B2/en"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-emerald-400 hover:text-emerald-300 font-semibold inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 hover:bg-emerald-500/20 transition-colors"
-          >
-            <span>Verify Official USPTO Record &rarr;</span>
-          </a>
+          <span className="text-emerald-400 font-semibold text-xs">Dual-Patent IP Fortress</span>
         </div>
       </div>
 
@@ -425,7 +445,7 @@ export default function AdSentinel() {
               Thank you, {formData.name || 'Partner'}. A standard 1-page Mutual NDA and staging credentials will be delivered to <strong className="text-white">{formData.email}</strong> within 4 business hours.
             </p>
             <div className="text-xs text-slate-500">
-              Direct Contact: Dale Johnson | djohnson@404killer.com | (435) 962-4444
+              Direct Contact: Dale Johnson | djohnson@404killer.com | (775) 525-6711
             </div>
           </div>
         ) : (
@@ -560,7 +580,7 @@ export default function AdSentinel() {
           >
             U.S. Patent 11,805,132 B2
           </a>{' '}
-          | Mojipass® Registered Trademark | Direct: djohnson@404killer.com | (435) 962-4444
+          &bull; <span className="text-slate-300 font-semibold">U.S. Patent Pending (Ser. No. 64/205,414)</span> | Mojipass® Registered Trademark | Direct: djohnson@404killer.com | (775) 525-6711
         </p>
       </div>
     </div>

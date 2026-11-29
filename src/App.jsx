@@ -216,8 +216,8 @@ function Home() {
                     : 'text-theme-muted hover:text-theme hover:bg-white/5'
                 }`}
               >
-                <span>📰</span>
-                <span>Publishers</span>
+                <span>🏢</span>
+                <span>Enterprise &amp; High-SKU</span>
               </button>
             </div>
           </div>
@@ -282,7 +282,7 @@ function Home() {
                   Protect your clients' ROAS against dead landing pages and Safari ITP attribution loss. Authorized agencies receive a <strong className="text-cyan-400">20% wholesale discount off MSRP</strong> on all fixed subscription licenses (<strong className="text-white">$239.20/mo</strong> vs $299/mo MSRP) to bundle directly into your monthly client management retainers.
                 </p>
                 <div className="bg-cyan-500/5 border border-cyan-500/20 rounded-xl p-3 text-[11px] text-slate-300">
-                  <strong className="text-cyan-400">Partner Policy:</strong> Wholesale 20% discount applies strictly to fixed SaaS subscription licensing. Agencies register their agency and client domains in the Partner Portal. Performance ad-block yield recovery is managed enterprise-direct.
+                  <strong className="text-cyan-400">Partner Policy:</strong> Wholesale 20% discount applies strictly to fixed SaaS subscription licensing. Agencies register their agency and client domains in the Partner Portal.
                 </div>
                 <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
                   <Link
@@ -341,33 +341,33 @@ function Home() {
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/5 pb-3">
                   <div className="flex items-center gap-2 text-xs font-bold text-amber-400 uppercase tracking-wider">
-                    <span>📰</span>
-                    <span>High-Traffic Media Publishers &amp; Ad-Wrappers</span>
+                    <span>🏢</span>
+                    <span>High-Volume Retail Fleets &amp; 10,000+ SKU Catalogs</span>
                   </div>
                   <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30">
-                    $0 Upfront • 15% Performance
+                    Custom Multi-Store Fleet
                   </span>
                 </div>
                 <p className="text-base md:text-lg text-theme leading-relaxed">
-                  Recover 25% to 50%+ of programmatic desktop display and video revenue suppressed by uBlock Origin and Brave Shields. <strong className="text-amber-400">AdSentinel™</strong> executes Prebid auctions server-to-server natively on your root origin—making filter lists technically obsolete.
+                  Never let seasonal catalog migrations, out-of-stock product lines, or broken influencer links bleed your checkout revenue. <strong className="text-amber-400">404 Killer™ Enterprise</strong> intercepts dead URLs at the edge in &lt;15ms, auto-routing high-intent shoppers to live in-stock alternatives while preserving 100% of Meta, Google, and TikTok UTM campaign attribution.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-theme-muted">
-                  <span className="flex items-center gap-1.5"><CheckBadgeIcon className="w-4 h-4 text-amber-400 shrink-0" /> 48-Hour staging / sandbox QA</span>
-                  <span className="flex items-center gap-1.5"><CheckBadgeIcon className="w-4 h-4 text-amber-400 shrink-0" /> 14-Day Canary (5% holdout)</span>
-                  <span className="flex items-center gap-1.5"><CheckBadgeIcon className="w-4 h-4 text-amber-400 shrink-0" /> Sentinel Enterprise free bundle</span>
+                  <span className="flex items-center gap-1.5"><CheckBadgeIcon className="w-4 h-4 text-amber-400 shrink-0" /> Unlimited SKUs &amp; 1,000+ store fleets</span>
+                  <span className="flex items-center gap-1.5"><CheckBadgeIcon className="w-4 h-4 text-amber-400 shrink-0" /> Real-time out-of-stock AI routing</span>
+                  <span className="flex items-center gap-1.5"><CheckBadgeIcon className="w-4 h-4 text-amber-400 shrink-0" /> Dedicated SLA &amp; custom webhooks</span>
                 </div>
                 <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
-                  <a
-                    href="mailto:djohnson@404killer.com?subject=Inquiry:%20AdSentinel%20Sandbox%20QA%20Briefing%20(Mutual%20NDA)"
+                  <Link
+                    to="/audit"
                     className="w-full sm:w-auto px-7 py-3.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:brightness-110 text-slate-950 rounded-full font-black text-sm shadow-lg transition-all flex items-center justify-center gap-2"
                   >
-                    Request Sandbox QA Briefing (Mutual NDA) &rarr;
-                  </a>
+                    Run Multi-Store Fleet Bleed Audit &rarr;
+                  </Link>
                   <a
-                    href="#pricing"
+                    href="mailto:djohnson@404killer.com?subject=Enterprise%20Store%20Fleet%20Inquiry"
                     className="w-full sm:w-auto px-6 py-3.5 bg-white/5 hover:bg-white/10 border border-white/10 text-theme rounded-full font-bold text-sm transition-all flex items-center justify-center gap-2"
                   >
-                    View 15% Performance Terms
+                    Contact Enterprise Solutions
                   </a>
                 </div>
               </div>
@@ -571,13 +571,13 @@ function Home() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-black uppercase tracking-widest mb-3">
-              Transparent Performance & License Pricing
+              Transparent Performance & Platform Pricing
             </div>
             <h2 className="text-3xl md:text-5xl font-black text-theme tracking-tight mb-4">
-              Two Predictable Licenses. One Zero-Risk Performance Partner.
+              Predictable Infrastructure. Aligned Performance Upside.
             </h2>
             <p className="text-theme-muted text-lg max-w-2xl mx-auto">
-              Choose fixed OPEX licensing for URL reliability, or activate our <strong className="text-emerald-400">15% Performance Recovery model</strong> to unblock ad revenue with Sentinel included 100% free.
+              Deploy autonomous broken-link healing on self-serve licensing, or activate our <strong className="text-emerald-400">Hybrid Enterprise Model ($299/mo base + 15% of verified recovered revenue)</strong> to align our incentives 100% with your bottom-line ROAS.
             </p>
 
             {/* Monthly / Annual Billing Toggle */}
@@ -668,52 +668,64 @@ function Home() {
               </div>
             </div>
 
-            {/* Tier 2: Sentinel Enterprise (Fixed License) */}
-            <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-8 flex flex-col justify-between backdrop-blur-sm hover:border-cyan-500/40 transition-all">
+            {/* Tier 2: Sentinel Enterprise (Hybrid Performance Model) */}
+            <div className="bg-gradient-to-b from-emerald-950/40 via-[var(--card-bg)] to-[var(--card-bg)] border-2 border-emerald-500 rounded-3xl p-8 flex flex-col justify-between backdrop-blur-md relative shadow-[0_0_50px_-10px_rgba(16,185,129,0.3)]">
+              <div className="absolute -top-3.5 right-6 bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-black text-[11px] px-3.5 py-1 rounded-full uppercase tracking-wider shadow-lg">
+                ⭐ Most Popular • Hybrid Model
+              </div>
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <div className="text-xs uppercase font-bold text-cyan-400 tracking-wider">Fixed Enterprise License</div>
-                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
-                    Save $589 on Annual
+                  <div className="text-xs uppercase font-bold text-emerald-400 tracking-wider">Enterprise Performance Partner</div>
+                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    Base + Aligned 15% Lift
                   </span>
                 </div>
-                <h3 className="text-2xl font-black text-theme mb-3">Sentinel Enterprise</h3>
+                <h3 className="text-2xl font-black text-theme mb-3">Sentinel Enterprise (Hybrid)</h3>
                 <p className="text-sm text-theme-muted mb-6">
-                  Designed for mid-market brands, high-SKU catalogs, and retailers with strict procurement requiring a predictable annual PO.
+                  Engineered for high-SKU retailers, performance advertisers, and brands managing $500k to $50M+ in paid Google &amp; Meta ad spend.
                 </p>
 
-                <div className="bg-cyan-500/10 border border-cyan-500/30 rounded-2xl p-4 mb-6">
+                <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4 mb-6">
                   <div className="flex items-baseline gap-2">
                     <span className="text-4xl font-black text-theme">
                       {billingCycle === 'annual' ? '$2,999.00' : '$299.00'}
                     </span>
                     <span className="text-theme-muted text-sm font-semibold">
-                      {billingCycle === 'annual' ? '/ year' : '/ month'}
+                      {billingCycle === 'annual' ? '/ year base' : '/ month base'}
                     </span>
                   </div>
-                  <div className="text-theme-muted text-xs mt-1">
+                  <div className="text-sm font-black text-emerald-400 mt-1.5 flex items-center gap-1.5">
+                    <span>+ 15% Fee on Verified Recovered Revenue</span>
+                  </div>
+                  <div className="text-theme-muted text-[11px] mt-1">
                     {billingCycle === 'annual' ? (
-                      <>Billed annually (<strong className="text-cyan-400">$249.91/mo</strong>) • Save $589/yr</>
+                      <>Billed annually base (<strong className="text-emerald-400">$249.91/mo</strong>) • Save $589/yr on base platform fee</>
                     ) : (
-                      <>or <strong className="text-cyan-400">$2,999/year</strong> ($249.91/mo) • Instant Activation</>
+                      <>or <strong className="text-emerald-400">$2,999/year</strong> base ($249.91/mo) • Instant GTM Tag Activation</>
                     )}
                   </div>
-                  <div className="mt-2.5 pt-2 border-t border-cyan-500/20 flex flex-col gap-1">
-                    <span className="text-[11px] text-cyan-300 font-bold">Includes up to 25,000+ SKUs or 5 client brands/stores</span>
-                    <span className="text-[11px] text-emerald-400 font-bold flex items-center gap-1.5">
-                      <span>🛡️</span> 30-Day Risk-Free Guarantee
+                  <div className="mt-2.5 pt-2 border-t border-emerald-500/20 flex flex-col gap-1">
+                    <span className="text-[11px] text-emerald-300 font-bold flex items-center gap-1">
+                      <span>✓</span> Up to 25,000+ Active SKUs or 5 Client Brands Included
+                    </span>
+                    <span className="text-[11px] text-cyan-300 font-bold flex items-center gap-1">
+                      <span>✓</span> 15% Performance Fee strictly on net audited sales lift
+                    </span>
+                    <span className="text-[11px] text-theme-muted font-medium flex items-center gap-1">
+                      <span>✓</span> Pure Found Money: You only pay when dead clicks turn into sales
                     </span>
                   </div>
                 </div>
 
                 <ul className="space-y-3.5 text-xs text-theme-muted mb-8">
-                  <li className="flex items-center gap-2 text-theme font-semibold"><CheckBadgeIcon className="w-4 h-4 text-cyan-400 shrink-0" /> <strong>Up to 25,000+ Active SKUs or 5 Client Brands Included</strong></li>
-                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-cyan-400 shrink-0" /> <strong>Universal GTM Tag:</strong> 3-min deploy on Magento, BigCommerce, Shopify, Custom</li>
-                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-cyan-400 shrink-0" /> <strong>Email Pre-Flight QA:</strong> Klaviyo / ESP test send auditor</li>
-                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-cyan-400 shrink-0" /> <strong>Ad Landing Page Sentinel:</strong> Real-time monitoring of Google Shopping & Meta URLs</li>
-                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-cyan-400 shrink-0" /> <strong>Multi-Store Agency Portal:</strong> Single dashboard for all warehouses & domains</li>
-                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-cyan-400 shrink-0" /> <strong>Immutable Client Reports:</strong> Audit-grade proof-of-work CSV exports</li>
-                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-cyan-400 shrink-0" /> <strong>Optional Ad Recovery Rider:</strong> Upgrade to Ad Yield Recovery at any time</li>
+                  <li className="flex items-center gap-2 text-theme font-semibold"><CheckBadgeIcon className="w-4 h-4 text-emerald-400 shrink-0" /> <strong>Up to 25,000+ Active SKUs or 5 Client Brands Included</strong></li>
+                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-emerald-400 shrink-0" /> <strong>Universal GTM &amp; Edge Proxy:</strong> 3-min deploy on Shopify, Magento, BigCommerce, Custom</li>
+                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-emerald-400 shrink-0" /> <strong>Ad Landing Page Sentinel:</strong> Real-time monitoring &amp; instant healing of Google Shopping &amp; Meta URLs</li>
+                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-emerald-400 shrink-0" /> <strong>Dynamic In-Stock Fitment Rerouting:</strong> Automatically directs out-of-stock items to nearest active SKU</li>
+                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-emerald-400 shrink-0" /> <strong>Closed-Loop DSP &amp; Ad Attribution:</strong> Restores Meta CAPI &amp; Google PMax conversion tracking</li>
+                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-emerald-400 shrink-0" /> <strong>Audit-Grade Dual-Ledger Verification:</strong> 5% synthetic holdout proves 100% incremental revenue lift</li>
+                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-emerald-400 shrink-0" /> <strong>Email Pre-Flight QA:</strong> Klaviyo / ESP test send auditor</li>
+                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-emerald-400 shrink-0" /> <strong>Multi-Store Agency Portal:</strong> Single dashboard for all warehouses &amp; domains</li>
                 </ul>
               </div>
               <div>
@@ -721,85 +733,81 @@ function Home() {
                   href={billingCycle === 'annual' ? STRIPE_PAYMENT_LINKS.enterprise.annual : STRIPE_PAYMENT_LINKS.enterprise.monthly}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 hover:brightness-110 text-slate-950 font-black text-center transition-all block shadow-lg text-sm cursor-pointer"
+                  className="w-full py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:brightness-110 text-slate-950 font-black text-center transition-all block shadow-lg text-sm cursor-pointer"
                 >
-                  {billingCycle === 'annual' ? 'Activate Enterprise Sentinel ($2,999/yr)' : 'Activate Enterprise Sentinel ($299/mo)'}
+                  {billingCycle === 'annual' ? 'Activate Hybrid Enterprise ($2,999/yr Base + 15%)' : 'Activate Hybrid Enterprise ($299/mo Base + 15%)'}
                 </a>
                 <div className="flex items-center justify-center gap-2 text-center text-[11px] text-theme-muted mt-2 font-medium">
-                  <span>Fixed Annual PO Available</span>
+                  <span>Fixed Annual PO Available (Excludes Rev-Share)</span>
                   <span>•</span>
                   <Link to="/agencies" className="text-cyan-400 hover:underline">
-                    Agency Partner Program &rarr;
+                    Agency Wholesale (20% Off) &rarr;
                   </Link>
                 </div>
               </div>
             </div>
 
-            {/* Tier 3: Yield & Ad Recovery (Featured / Performance Partner) */}
-            <div className="bg-gradient-to-b from-emerald-950/50 via-[var(--card-bg)] to-[var(--card-bg)] border-2 border-emerald-500 rounded-3xl p-8 flex flex-col justify-between backdrop-blur-md relative shadow-[0_0_50px_-10px_rgba(16,185,129,0.3)]">
-              <div className="absolute -top-3.5 right-6 bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-black text-[11px] px-3.5 py-1 rounded-full uppercase tracking-wider shadow-lg">
-                ⭐ Performance Partner
-              </div>
+            {/* Tier 3: Corporate HoldCo & Apex Networks */}
+            <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-8 flex flex-col justify-between backdrop-blur-sm hover:border-cyan-500/40 transition-all">
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <div className="text-xs uppercase font-bold text-emerald-400 tracking-wider">Zero-Risk Performance</div>
-                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                    Sentinel Free ($3.6K Value)
+                  <div className="text-xs uppercase font-bold text-cyan-400 tracking-wider">Corporate HoldCo &amp; Networks</div>
+                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                    Custom Architecture
                   </span>
                 </div>
-                <h3 className="text-2xl font-black text-theme mb-3">AdSentinel™ Yield & Signal Recovery</h3>
+                <h3 className="text-2xl font-black text-theme mb-3">404 Killer™ Enterprise Fleet &amp; HoldCo</h3>
                 <p className="text-sm text-theme-muted mb-6">
-                  Engineered for high-traffic media, Retail Media Networks, and top DTC brands losing 30%–50% of revenue to uBlock Origin, Brave Shields, and Safari ITP.
+                  Tailored for enterprise DTC brands, multi-store holding companies (100k+ SKUs), and high-volume merchant fleets requiring dedicated edge healing nodes.
                 </p>
 
-                <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4 mb-6">
+                <div className="bg-cyan-500/10 border border-cyan-500/30 rounded-2xl p-4 mb-6">
                   <div className="flex items-baseline gap-2">
                     <span className="text-4xl font-black text-theme">
-                      $0.00
+                      Custom
                     </span>
-                    <span className="text-emerald-400 text-sm font-black uppercase tracking-wider">
-                      Upfront Setup
+                    <span className="text-theme-muted text-sm font-semibold">
+                      / platform base
                     </span>
                   </div>
-                  <div className="text-theme-muted text-xs mt-1.5 leading-relaxed">
-                    <strong className="text-emerald-400 font-bold">15% Fee on Verified Recovered Revenue</strong>
-                    <div className="text-[11px] text-theme-muted mt-0.5">
-                      Subject to qualification (100K+ monthly visits or $250/mo minimum floor)
-                    </div>
+                  <div className="text-sm font-black text-cyan-400 mt-1.5 flex items-center gap-1.5">
+                    <span>+ Tiered Enterprise Performance Floor</span>
                   </div>
-                  <div className="mt-2.5 pt-2 border-t border-emerald-500/20 flex flex-col gap-1">
-                    <span className="text-[11px] text-emerald-300 font-bold flex items-center gap-1">
-                      <span>✓</span> 404 Killer™ Sentinel ($299/mo) Included 100% Free
-                    </span>
+                  <div className="text-theme-muted text-[11px] mt-1">
+                    Custom MSA &amp; SLA for enterprise holdcos, multi-brand fleets, &amp; retail networks
+                  </div>
+                  <div className="mt-2.5 pt-2 border-t border-cyan-500/20 flex flex-col gap-1">
                     <span className="text-[11px] text-cyan-300 font-bold flex items-center gap-1">
-                      <span>✓</span> Zero Out-Of-Pocket Risk: We only earn when you get paid
+                      <span>✓</span> Unlimited SKUs &amp; Enterprise Multi-Domain Fleet (1,000+ Stores)
+                    </span>
+                    <span className="text-[11px] text-emerald-300 font-bold flex items-center gap-1">
+                      <span>✓</span> Dedicated Global Edge Compute (Cloudflare / Fastly / AWS)
                     </span>
                   </div>
                 </div>
 
                 <ul className="space-y-3.5 text-xs text-theme-muted mb-8">
-                  <li className="flex items-center gap-2 text-theme font-semibold"><CheckBadgeIcon className="w-4 h-4 text-emerald-400 shrink-0" /> <strong>404 Killer™ Sentinel INCLUDED FREE:</strong> 24/7 broken link auto-healer</li>
-                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-emerald-400 shrink-0" /> <strong>1st-Party Edge Prebid & GAM Proxy:</strong> Unblocks 25%–40% lost display/video RPMs</li>
-                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-emerald-400 shrink-0" /> <strong>Affiliate Link Shield:</strong> Rescues blocked Impact, CJ, Rakuten & Skimlinks hops</li>
-                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-emerald-400 shrink-0" /> <strong>Closed-Loop DSP Attribution:</strong> Restores Meta CAPI, TikTok & Google PMax beacons</li>
-                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-emerald-400 shrink-0" /> <strong>Certified Dual-Ledger Affidavit:</strong> Reconciled directly in your GAM/Impact portal</li>
-                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-emerald-400 shrink-0" /> <strong>5% Synthetic Holdout Proof:</strong> Mathematical verification of 100% incremental lift</li>
-                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-emerald-400 shrink-0" /> <strong>Dedicated Edge Node:</strong> Sub-15ms global reverse proxy on Cloudflare/Fastly</li>
+                  <li className="flex items-center gap-2 text-theme font-semibold"><CheckBadgeIcon className="w-4 h-4 text-cyan-400 shrink-0" /> <strong>Unlimited SKUs &amp; Enterprise Multi-Domain Fleet (1,000+ Stores)</strong></li>
+                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-cyan-400 shrink-0" /> <strong>Dedicated Global Edge Healing Nodes:</strong> Sub-15ms autonomous redirect &amp; payload delivery</li>
+                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-cyan-400 shrink-0" /> <strong>Out-of-Stock AI Auto-Recovery:</strong> Zero-latency substitution matching &amp; cart rescue</li>
+                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-cyan-400 shrink-0" /> <strong>Paid Campaign URL Guardian:</strong> Rescues broken UTMs, TikTok, Meta &amp; Google Shopping ads</li>
+                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-cyan-400 shrink-0" /> <strong>Multi-Store Real-Time Health Dashboard:</strong> Global SKU inventory &amp; 404 leakage monitoring</li>
+                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-cyan-400 shrink-0" /> <strong>White-Glove Engineering &amp; Catalog Migration:</strong> Custom staging QA sandbox &amp; ERP integration</li>
+                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-cyan-400 shrink-0" /> <strong>Custom Legal SLA &amp; Compliance Rider:</strong> 99.99% uptime guarantee &amp; security indemnification</li>
+                  <li className="flex items-center gap-2 text-theme font-medium"><CheckBadgeIcon className="w-4 h-4 text-cyan-400 shrink-0" /> <strong>Quarterly Board-Ready EBITDA Lift Audits:</strong> Independent CPA/BI-ready report exports</li>
                 </ul>
               </div>
               <div>
-                <Link
-                  to="/audit"
-                  className="w-full py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:brightness-110 text-slate-950 font-black text-center transition-all block shadow-lg text-sm cursor-pointer"
+                <a
+                  href="mailto:djohnson@404killer.com?subject=Enterprise%20HoldCo%20Architecture%20Inquiry"
+                  className="w-full py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 hover:brightness-110 text-slate-950 font-black text-center transition-all block shadow-lg text-sm cursor-pointer"
                 >
-                  Run Free Bleed Audit & Activate ($0 Setup)
-                </Link>
+                  Schedule Enterprise Architecture Briefing &rarr;
+                </a>
                 <div className="flex items-center justify-center gap-2 text-center text-[11px] text-theme-muted mt-2 font-medium">
-                  <span>No Credit Card Required</span>
+                  <span>Dedicated Solutions Architect</span>
                   <span>•</span>
-                  <a href="mailto:djohnson@404killer.com?subject=Performance%20Recovery%20Partner%20Inquiry" className="text-emerald-400 hover:underline">
-                    Executive Briefing &rarr;
-                  </a>
+                  <span className="text-cyan-400">Direct: (775) 525-6711</span>
                 </div>
               </div>
             </div>
@@ -1019,7 +1027,8 @@ function App() {
           >
             ⚡ Free Store Audit
           </Link>
-          <a href="https://devreviq.com" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300 transition-colors font-bold">🛡️ DevRevIQ (AdSentinel™) &rarr;</a>
+          <a href="https://adsentinelai.com" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300 transition-colors font-bold">⚡ AdSentinel AI™ (Enterprise Ad-Tech) &rarr;</a>
+          <a href="https://devreviq.com" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-slate-300 transition-colors">DevRevIQ Corporate</a>
           <Link to="/setup" className="text-emerald-400 hover:text-emerald-300 transition-colors font-bold">🛠️ Tag Setup &amp; Verifier</Link>
           <Link to="/cfo" className="text-cyan-400 hover:text-cyan-300 transition-colors font-bold">🏛️ CFO Playbook &amp; P&amp;L Model</Link>
           <Link to="/agencies" className="text-theme-muted hover:text-theme transition-colors font-semibold">Agency Resellers (20% Wholesale)</Link>

@@ -131,6 +131,22 @@ export default async function handler(req, res) {
     const country = req.headers['x-vercel-ip-country'] || 'US';
     const ip = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.socket?.remoteAddress || 'Hidden IP';
 
+    // Exclude internal founder traffic from firing false prospect alerts
+    const EXCLUDED_IPS = [
+      '97.82.83.107', // Dale Asheville IP
+      process.env.FOUNDER_IP_OVERRIDE
+    ].filter(Boolean);
+
+    if (EXCLUDED_IPS.includes(ip)) {
+      console.log(`[AdSentinel Radar] Suppressed alert for internal founder IP: ${ip}`);
+      return res.status(200).json({
+        success: true,
+        ignored: true,
+        reason: 'Internal founder traffic excluded',
+        ip
+      });
+    }
+
     const companyName = TARGET_MAP[ref] || (ref !== 'unknown' ? `Unknown Lead (${ref})` : 'Direct Executive / Organic Visitor');
     const isPriorityTarget = Boolean(TARGET_MAP[ref]);
 
@@ -189,7 +205,7 @@ export default async function handler(req, res) {
         </div>
 
         <div style="margin-top: 20px; padding-top: 12px; border-top: 1px solid #e2e8f0; font-size: 11px; color: #94a3b8; text-align: center;">
-          DevRevIQ, LLC • AdSentinel™ &amp; 404 Killer™ • US Patent 11,805,132 B2
+          DevRevIQ, LLC • AdSentinel™ &amp; 404 Killer™ • US Patent 11,805,132 B2 &amp; US Patent Pending (App. 64/205,414)
         </div>
       </div>
     `;
