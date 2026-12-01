@@ -11,8 +11,54 @@ const TARGET_MAP = {
   publift: 'Publift (Amy Jansen-Flynn)',
   monumetric: 'Monumetric (Kevin Kirkland)',
   venatus: 'Venatus (Dora Michail-Clendinnen)',
+  macrumors: 'MacRumors (Arnold Kim / Editorial Leadership)',
+  penske: 'Penske Media Corporation (PMC)',
+  valnet: 'Valnet Inc.',
+  dotdash: 'Dotdash Meredith',
+  ziffdavis: 'Ziff Davis',
+  future: 'Future plc',
+  investor: 'Prospective Institutional Investor',
   test: 'Internal Verification Test (Dale Johnson)'
 };
+
+const BOT_UA_REGEX = new RegExp(
+  [
+    'bot', 'crawl', 'spider', 'slurp', 'mediapartners', 'adsbot',
+    'headless', 'phantomjs', 'puppeteer', 'playwright', 'selenium', 'webdriver',
+    'lighthouse', 'pagespeed', 'gtmetrix', 'pingdom', 'uptimerobot', 'statuscake',
+    'datadog', 'newrelic', 'sentry', 'checkly', 'site24x7',
+    'curl', 'wget', 'python', 'requests', 'httpx', 'aiohttp', 'urllib',
+    'go-http', 'java/', 'okhttp', 'axios', 'node-fetch', 'undici', 'ruby', 'php/', 'perl',
+    'censys', 'shodan', 'zgrab', 'masscan', 'nmap', 'nuclei', 'nikto', 'sqlmap',
+    'facebookexternalhit', 'facebot', 'linkedinbot', 'twitterbot', 'slackbot',
+    'discordbot', 'whatsapp', 'telegrambot', 'skypeuripreview', 'viber',
+    'applebot', 'gptbot', 'chatgpt', 'claudebot', 'anthropic', 'perplexitybot',
+    'bytespider', 'ccbot', 'amazonbot', 'petalbot', 'yandex', 'baiduspider',
+    'duckduckbot', 'sogou', 'exabot', 'seznambot', 'qwantify',
+    'ahrefs', 'semrush', 'mj12bot', 'dotbot', 'screaming frog', 'rogerbot',
+    'bingpreview', 'msnbot', 'safelinks', 'mimecast', 'proofpoint', 'barracuda',
+    'symantec', 'ironport', 'fireeye', 'fortiguard', 'paloalto', 'urlscan', 'virustotal'
+  ].join('|'),
+  'i'
+);
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function safeDecode(value, fallback = '') {
+  if (!value) return fallback;
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
 
 function sendSmtpEmail({ to, subject, htmlBody }) {
   const user = 'djohnson@404killer.com';
@@ -121,23 +167,57 @@ export default async function handler(req, res) {
   }
 
   try {
-    const data = req.method === 'POST' ? req.body : req.query;
-    const ref = (data?.ref || req.query?.ref || 'unknown').toLowerCase();
-    const page = data?.page || req.query?.page || '/adsentinel';
-    const userAgent = req.headers['user-agent'] || data?.userAgent || 'Unknown Device';
+    let rawBody = req.body;
+    if (typeof rawBody === 'string') {
+      try {
+        rawBody = JSON.parse(rawBody);
+      } catch {
+        rawBody = {};
+      }
+    }
+    const data = req.method === 'POST' ? (rawBody || {}) : (req.query || {});
+    const ref = String(data?.ref || req.query?.ref || 'direct').toLowerCase().trim() || 'direct';
+    const event = String(data?.event || 'page_visit').toLowerCase().trim();
+    const asset = data?.asset ? String(data.asset).trim() : '';
+    const page = String(data?.page || req.query?.page || '/');
+    const siteOrigin = String(data?.site || 'https://404killer.com').replace(/\/+$/, '');
+    const isAdSentinelSite = siteOrigin.includes('adsentinelai.com');
+    const siteLabel = isAdSentinelSite ? 'AdSentinelAI.com' : '404killer.com';
+    const referrer = String(data?.referrer || 'Direct / Bookmark').trim();
+    const dwellMs = Number(data?.dwellMs || 0);
+    const humanVerified = data?.humanVerified === true || data?.humanVerified === 'true';
+    const forceTest = data?.force === true || data?.force === '1' || req.query?.force === '1';
+    const lead = data?.lead && typeof data.lead === 'object' ? data.lead : null;
 
-    const city = req.headers['x-vercel-ip-city'] || 'Scottsdale / Phoenix Area';
-    const region = req.headers['x-vercel-ip-country-region'] || 'AZ';
-    const country = req.headers['x-vercel-ip-country'] || 'US';
+    const userAgent = String(req.headers['user-agent'] || data?.userAgent || '').trim();
     const ip = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.socket?.remoteAddress || 'Hidden IP';
 
-    // Exclude internal founder traffic from firing false prospect alerts
+    // 1. Strict Bot / Crawler / Security Scanner Suppression
+    if (!forceTest && (!userAgent || userAgent.length < 12 || BOT_UA_REGEX.test(userAgent))) {
+      console.log(`[AdSentinel Radar] Suppressed bot/scanner UA: ${userAgent} (IP: ${ip})`);
+      return res.status(200).json({
+        success: true,
+        ignored: true,
+        reason: 'Bot or automated scanner excluded'
+      });
+    }
+
+    // 2. Require client-side human proof on AdSentinelAI.com visits (stops headless/SafeLinks scanners)
+    if (!forceTest && isAdSentinelSite && event === 'page_visit' && !humanVerified) {
+      return res.status(200).json({
+        success: true,
+        ignored: true,
+        reason: 'Awaiting verified human interaction'
+      });
+    }
+
+    // 3. Exclude internal founder traffic from firing false prospect alerts
     const EXCLUDED_IPS = [
       '97.82.83.107', // Dale Asheville IP
       process.env.FOUNDER_IP_OVERRIDE
     ].filter(Boolean);
 
-    if (EXCLUDED_IPS.includes(ip)) {
+    if (!forceTest && EXCLUDED_IPS.includes(ip)) {
       console.log(`[AdSentinel Radar] Suppressed alert for internal founder IP: ${ip}`);
       return res.status(200).json({
         success: true,
@@ -147,7 +227,14 @@ export default async function handler(req, res) {
       });
     }
 
-    const companyName = TARGET_MAP[ref] || (ref !== 'unknown' ? `Unknown Lead (${ref})` : 'Direct Executive / Organic Visitor');
+    const city = safeDecode(req.headers['x-vercel-ip-city'], 'Unknown City');
+    const region = safeDecode(req.headers['x-vercel-ip-country-region'], '');
+    const country = safeDecode(req.headers['x-vercel-ip-country'], 'US');
+    const locationStr = [city, region].filter(Boolean).join(', ') + ` (${country})`;
+
+    const companyName = TARGET_MAP[ref] || (ref !== 'direct' && ref !== 'unknown'
+      ? `Tagged Prospect (${ref})`
+      : 'Verified Human Visitor');
     const isPriorityTarget = Boolean(TARGET_MAP[ref]);
 
     const timestamp = new Date().toLocaleString('en-US', {
@@ -158,35 +245,89 @@ export default async function handler(req, res) {
 
     const isMobile = /mobile|iphone|ipad|android/i.test(userAgent);
     const deviceType = isMobile ? '📱 Mobile Device' : '💻 Desktop / Laptop';
+    const fullUrl = `${siteOrigin}${page.startsWith('/') ? page : '/' + page}`;
 
-    const subject = isPriorityTarget
-      ? `🚨 PRIORITY ALERT: ${companyName} is on AdSentinel!`
-      : `👀 Visitor Alert: ${companyName} (${city}, ${region})`;
+    let subject;
+    let headerSubtitle = 'Verified Human Engagement Detected';
+    let badgeColor = '#38bdf8';
+
+    if (event === 'canary_pilot_request' && lead) {
+      subject = `🚀 CANARY PILOT REQUEST: ${lead.domain || 'New Publisher'} (${lead.traffic || 'TBD'} PVs/mo)`;
+      headerSubtitle = 'Inbound Enterprise Canary Pilot Request';
+      badgeColor = '#10b981';
+    } else if (event === 'pdf_download') {
+      subject = `📄 PDF DOWNLOAD: ${companyName} opened ${asset || 'Executive Document'}`;
+      headerSubtitle = 'High-Intent Document Download (Human Verified)';
+      badgeColor = '#10b981';
+    } else if (isPriorityTarget) {
+      subject = `🚨 PRIORITY ALERT: ${companyName} is on ${siteLabel}!`;
+      headerSubtitle = 'Priority Named Target Detected (Human Verified)';
+      badgeColor = '#f59e0b';
+    } else {
+      subject = `👤 Human Visitor on ${siteLabel}: ${[city, region].filter(Boolean).join(', ') || country}`;
+    }
+
+    const leadRows = (event === 'canary_pilot_request' && lead) ? `
+          <tr style="border-bottom: 1px solid #f1f5f9; background: #ecfdf5;">
+            <td style="padding: 10px 8px; color: #065f46; font-weight: 700;">Target Domain:</td>
+            <td style="padding: 10px 8px; color: #064e3b; font-weight: 800; font-size: 15px;">${escapeHtml(lead.domain)}</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #f1f5f9; background: #ecfdf5;">
+            <td style="padding: 10px 8px; color: #065f46; font-weight: 700;">Work Email:</td>
+            <td style="padding: 10px 8px; color: #064e3b; font-weight: 700;"><a href="mailto:${escapeHtml(lead.email)}" style="color: #047857;">${escapeHtml(lead.email)}</a></td>
+          </tr>
+          <tr style="border-bottom: 1px solid #f1f5f9; background: #ecfdf5;">
+            <td style="padding: 10px 8px; color: #065f46; font-weight: 700;">Monthly Pageviews:</td>
+            <td style="padding: 10px 8px; color: #064e3b; font-weight: 700;">${escapeHtml(lead.traffic)}</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #f1f5f9; background: #ecfdf5;">
+            <td style="padding: 10px 8px; color: #065f46; font-weight: 700;">Current Ad Stack:</td>
+            <td style="padding: 10px 8px; color: #064e3b; font-weight: 700;">${escapeHtml(lead.wrapper)}</td>
+          </tr>` : '';
+
+    const assetRow = asset ? `
+          <tr style="border-bottom: 1px solid #f1f5f9;">
+            <td style="padding: 10px 0; color: #64748b; font-weight: 600;">Document Opened:</td>
+            <td style="padding: 10px 0; color: #047857; font-weight: 800;">📄 ${escapeHtml(asset)}</td>
+          </tr>` : '';
+
+    const dwellRow = dwellMs > 0 ? `
+          <tr style="border-bottom: 1px solid #f1f5f9;">
+            <td style="padding: 10px 0; color: #64748b; font-weight: 600;">Active Engagement:</td>
+            <td style="padding: 10px 0; color: #0f172a;">Verified Human (${(dwellMs / 1000).toFixed(1)}s dwell + interaction)</td>
+          </tr>` : '';
 
     const htmlBody = `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff;">
         <div style="background: #0f172a; padding: 16px 20px; border-radius: 6px; margin-bottom: 20px;">
-          <h2 style="color: #38bdf8; margin: 0; font-size: 18px; letter-spacing: -0.5px;">AdSentinel™ Real-Time Radar</h2>
-          <p style="color: #94a3b8; margin: 4px 0 0 0; font-size: 13px;">Executive Engagement Detected</p>
+          <h2 style="color: ${badgeColor}; margin: 0; font-size: 18px; letter-spacing: -0.5px;">AdSentinel™ Executive Radar</h2>
+          <p style="color: #94a3b8; margin: 4px 0 0 0; font-size: 13px;">${escapeHtml(headerSubtitle)} &bull; Bots Filtered Out</p>
         </div>
 
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 14px;">
+          ${leadRows}
           <tr style="border-bottom: 1px solid #f1f5f9;">
             <td style="padding: 10px 0; color: #64748b; font-weight: 600; width: 35%;">Identified Entity:</td>
-            <td style="padding: 10px 0; color: #0f172a; font-weight: 800; font-size: 16px;">${companyName}</td>
+            <td style="padding: 10px 0; color: #0f172a; font-weight: 800; font-size: 16px;">${escapeHtml(companyName)}</td>
           </tr>
+          ${assetRow}
           <tr style="border-bottom: 1px solid #f1f5f9;">
             <td style="padding: 10px 0; color: #64748b; font-weight: 600;">Tracking Token:</td>
-            <td style="padding: 10px 0; font-family: monospace; color: #2563eb; font-weight: bold;">?ref=${ref}</td>
+            <td style="padding: 10px 0; font-family: monospace; color: #2563eb; font-weight: bold;">?ref=${escapeHtml(ref)}</td>
           </tr>
           <tr style="border-bottom: 1px solid #f1f5f9;">
             <td style="padding: 10px 0; color: #64748b; font-weight: 600;">Page Viewed:</td>
-            <td style="padding: 10px 0; color: #0f172a;"><a href="https://404killer.com${page}" style="color: #2563eb; text-decoration: none;">https://404killer.com${page}</a></td>
+            <td style="padding: 10px 0; color: #0f172a;"><a href="${escapeHtml(fullUrl)}" style="color: #2563eb; text-decoration: none;">${escapeHtml(fullUrl)}</a></td>
+          </tr>
+          <tr style="border-bottom: 1px solid #f1f5f9;">
+            <td style="padding: 10px 0; color: #64748b; font-weight: 600;">Referrer:</td>
+            <td style="padding: 10px 0; color: #0f172a;">${escapeHtml(referrer)}</td>
           </tr>
           <tr style="border-bottom: 1px solid #f1f5f9;">
             <td style="padding: 10px 0; color: #64748b; font-weight: 600;">Location:</td>
-            <td style="padding: 10px 0; color: #0f172a;">${city}, ${region} (${country}) [IP: ${ip}]</td>
+            <td style="padding: 10px 0; color: #0f172a;">${escapeHtml(locationStr)} [IP: ${escapeHtml(ip)}]</td>
           </tr>
+          ${dwellRow}
           <tr style="border-bottom: 1px solid #f1f5f9;">
             <td style="padding: 10px 0; color: #64748b; font-weight: 600;">Device:</td>
             <td style="padding: 10px 0; color: #0f172a;">${deviceType}</td>
@@ -197,15 +338,19 @@ export default async function handler(req, res) {
           </tr>
         </table>
 
-        <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; padding: 12px 14px; border-radius: 4px; font-size: 13px; color: #334155; line-height: 1.45;">
+        <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid ${badgeColor}; padding: 12px 14px; border-radius: 4px; font-size: 13px; color: #334155; line-height: 1.45;">
           <strong>Suggested Action:</strong><br>
-          ${isPriorityTarget 
-            ? `Prospect is actively reading the AdSentinel architecture. Have your <strong>2-page MNDA</strong> and technical staging sandbox recipe (<code>?adsentinel_test=1</code>) ready for follow-up.`
-            : `Visitor is reviewing AdSentinel infrastructure.`}
+          ${event === 'canary_pilot_request'
+            ? `Reply directly to <strong>${escapeHtml(lead?.email || 'the prospect')}</strong> with the 1-page Canary Pilot Rider and schedule a 10-minute edge staging walkthrough.`
+            : event === 'pdf_download'
+              ? `High-intent signal: real human opened <strong>${escapeHtml(asset)}</strong>. Follow up while AdSentinel is top of mind.`
+              : isPriorityTarget
+                ? `Prospect is actively reading the AdSentinel architecture. Have your <strong>2-page MNDA</strong> and technical staging sandbox recipe (<code>?adsentinel_test=1</code>) ready for follow-up.`
+                : `Verified human visitor reviewing AdSentinel infrastructure (automated bots &amp; scanners excluded).`}
         </div>
 
         <div style="margin-top: 20px; padding-top: 12px; border-top: 1px solid #e2e8f0; font-size: 11px; color: #94a3b8; text-align: center;">
-          DevRevIQ, LLC • AdSentinel™ &amp; 404 Killer™ • US Patent 11,805,132 B2 &amp; US Patent Pending (App. 64/205,414)
+          DevRevIQ, LLC • AdSentinel AI™ • US Patent 11,805,132 B2 &amp; US Patent Pending (App. 64/205,414)
         </div>
       </div>
     `;
@@ -220,6 +365,7 @@ export default async function handler(req, res) {
       success: true,
       deliveredTo: 'djohnson@404killer.com',
       identifiedCompany: companyName,
+      event,
       ref,
       timestamp
     });
