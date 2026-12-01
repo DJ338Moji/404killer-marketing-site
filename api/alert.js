@@ -190,7 +190,26 @@ export default async function handler(req, res) {
     const lead = data?.lead && typeof data.lead === 'object' ? data.lead : null;
 
     const userAgent = String(req.headers['user-agent'] || data?.userAgent || '').trim();
+    const originHeader = String(req.headers['origin'] || req.headers['referer'] || '').toLowerCase();
     const ip = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.socket?.remoteAddress || 'Hidden IP';
+
+    const ALLOWED_ORIGINS = [
+      'https://adsentinelai.com',
+      'https://www.adsentinelai.com',
+      'https://404killer.com',
+      'https://www.404killer.com'
+    ];
+    const hasAllowedOrigin = ALLOWED_ORIGINS.some((o) => originHeader.startsWith(o));
+
+    // 0. Reject GET probes & direct off-site API hits (stops Tencent/AWS/scanner bots)
+    if (!forceTest && (req.method !== 'POST' || !hasAllowedOrigin)) {
+      console.log(`[AdSentinel Radar] Suppressed direct/non-POST probe: method=${req.method} origin=${originHeader || 'none'} ip=${ip}`);
+      return res.status(200).json({
+        success: true,
+        ignored: true,
+        reason: 'Direct API probe or non-POST request excluded'
+      });
+    }
 
     // 1. Strict Bot / Crawler / Security Scanner Suppression
     if (!forceTest && (!userAgent || userAgent.length < 12 || BOT_UA_REGEX.test(userAgent))) {
@@ -202,12 +221,22 @@ export default async function handler(req, res) {
       });
     }
 
-    // 2. Require client-side human proof on AdSentinelAI.com visits (stops headless/SafeLinks scanners)
-    if (!forceTest && isAdSentinelSite && event === 'page_visit' && !humanVerified) {
+    // 2. Require client-side human proof on ALL sites & >=2s dwell on page visits
+    if (!forceTest && !humanVerified) {
+      console.log(`[AdSentinel Radar] Suppressed unverified hit (no human proof): site=${siteOrigin} ip=${ip}`);
       return res.status(200).json({
         success: true,
         ignored: true,
         reason: 'Awaiting verified human interaction'
+      });
+    }
+
+    if (!forceTest && event === 'page_visit' && dwellMs < 2000) {
+      console.log(`[AdSentinel Radar] Suppressed short-dwell hit (${dwellMs}ms): site=${siteOrigin} ip=${ip}`);
+      return res.status(200).json({
+        success: true,
+        ignored: true,
+        reason: 'Insufficient human dwell time'
       });
     }
 

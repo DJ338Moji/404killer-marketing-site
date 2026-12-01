@@ -23,27 +23,61 @@ import {
 } from 'lucide-react';
 
 export default function AdSentinel() {
-  // 1. Set clean document title & trigger live executive alert beacon
+  // 1. Set clean document title & trigger human-verified executive alert beacon
   useEffect(() => {
     document.title = "AdSentinel™ — Enterprise Client-Edge Prebid Recovery & Yield Architecture";
 
     try {
+      if (navigator.webdriver || window.innerWidth === 0) return;
       const urlParams = new URLSearchParams(window.location.search);
-      const ref = urlParams.get('ref') || 'direct';
+      const ref = (urlParams.get('ref') || 'direct').toLowerCase().trim() || 'direct';
       const sessionKey = `adsentinel_alert_fired_${ref}`;
+      if (sessionStorage.getItem(sessionKey)) return;
 
-      if (!sessionStorage.getItem(sessionKey)) {
+      const loadTs = Date.now();
+      let interacted = false;
+      let dispatched = false;
+      let timerId = null;
+
+      const tryDispatch = () => {
+        if (dispatched || document.visibilityState === 'hidden' || !interacted) return;
+        const dwellMs = Date.now() - loadTs;
+        if (dwellMs < 2500) {
+          if (!timerId) timerId = setTimeout(tryDispatch, 2500 - dwellMs + 50);
+          return;
+        }
+        dispatched = true;
         sessionStorage.setItem(sessionKey, 'true');
         fetch('/api/alert', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
+            site: 'https://404killer.com',
+            event: 'page_visit',
             ref,
             page: window.location.pathname + window.location.search,
+            referrer: document.referrer || 'Direct / Bookmark',
+            humanVerified: true,
+            dwellMs,
             userAgent: navigator.userAgent
           })
         }).catch(() => {});
-      }
+      };
+
+      const onHuman = () => {
+        interacted = true;
+        tryDispatch();
+      };
+
+      const events = ['pointermove', 'mousedown', 'touchstart', 'scroll', 'keydown'];
+      events.forEach((evt) => window.addEventListener(evt, onHuman, { once: true, passive: true }));
+      document.addEventListener('visibilitychange', tryDispatch);
+
+      return () => {
+        if (timerId) clearTimeout(timerId);
+        events.forEach((evt) => window.removeEventListener(evt, onHuman));
+        document.removeEventListener('visibilitychange', tryDispatch);
+      };
     } catch (e) {
       // Non-blocking fail-safe
     }
