@@ -15,8 +15,13 @@ const TARGET_MAP = {
   penske: 'Penske Media Corporation (PMC)',
   valnet: 'Valnet Inc.',
   dotdash: 'Dotdash Meredith',
-  ziffdavis: 'Ziff Davis',
-  future: 'Future plc',
+  ziffdavis: 'Ziff Davis (IGN / PCMag / Mashable)',
+  future: 'Future plc (Tom’s Hardware / PC Gamer / TechRadar)',
+  '9to5mac': '9to5Mac / 9to5Google (Seth Weintraub)',
+  nitropay: 'NitroPay (Gaming Ad-Wrapper)',
+  seekingalpha: 'Seeking Alpha',
+  barchart: 'Barchart',
+  fandom: 'Fandom',
   investor: 'Prospective Institutional Investor',
   test: 'Internal Verification Test (Dale Johnson)'
 };
@@ -231,12 +236,12 @@ export default async function handler(req, res) {
       });
     }
 
-    if (!forceTest && event === 'page_visit' && dwellMs < 2000) {
+    if (!forceTest && event === 'page_visit' && dwellMs < 6000) {
       console.log(`[AdSentinel Radar] Suppressed short-dwell hit (${dwellMs}ms): site=${siteOrigin} ip=${ip}`);
       return res.status(200).json({
         success: true,
         ignored: true,
-        reason: 'Insufficient human dwell time'
+        reason: 'Insufficient human dwell time (minimum 6s required)'
       });
     }
 

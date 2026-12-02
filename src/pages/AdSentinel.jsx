@@ -42,8 +42,8 @@ export default function AdSentinel() {
       const tryDispatch = () => {
         if (dispatched || document.visibilityState === 'hidden' || !interacted) return;
         const dwellMs = Date.now() - loadTs;
-        if (dwellMs < 2500) {
-          if (!timerId) timerId = setTimeout(tryDispatch, 2500 - dwellMs + 50);
+        if (dwellMs < 7000) {
+          if (!timerId) timerId = setTimeout(tryDispatch, 7000 - dwellMs + 50);
           return;
         }
         dispatched = true;
@@ -64,18 +64,19 @@ export default function AdSentinel() {
         }).catch(() => {});
       };
 
-      const onHuman = () => {
-        interacted = true;
-        tryDispatch();
+      const onScroll = () => {
+        if (window.scrollY > 120) {
+          interacted = true;
+          tryDispatch();
+        }
       };
 
-      const events = ['pointermove', 'mousedown', 'touchstart', 'scroll', 'keydown'];
-      events.forEach((evt) => window.addEventListener(evt, onHuman, { once: true, passive: true }));
+      window.addEventListener('scroll', onScroll, { passive: true });
       document.addEventListener('visibilitychange', tryDispatch);
 
       return () => {
         if (timerId) clearTimeout(timerId);
-        events.forEach((evt) => window.removeEventListener(evt, onHuman));
+        window.removeEventListener('scroll', onScroll);
         document.removeEventListener('visibilitychange', tryDispatch);
       };
     } catch (e) {
