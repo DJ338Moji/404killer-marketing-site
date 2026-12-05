@@ -1014,7 +1014,7 @@ function App() {
           </Link>
         </div>
         <p className="mb-2 text-theme-muted">© 2026 404 Killer™ App: Revenue Shield. A DevRevIQ, LLC Enterprise Asset. All Rights Reserved.</p>
-        <p className="mb-4 text-xs text-theme-muted/70">404 Killer™ and AdSentinel™ are trademarks of DevRevIQ, LLC.</p>
+        <p className="mb-4 text-xs text-theme-muted/70">404 Killer™ and PureRPM™ are trademarks of DevRevIQ, LLC.</p>
         <div className="flex justify-center gap-6 flex-wrap">
           <Link 
             to="/audit" 
@@ -1027,7 +1027,7 @@ function App() {
           >
             ⚡ Free Store Audit
           </Link>
-          <a href="https://adsentinelai.com" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300 transition-colors font-bold">⚡ AdSentinel AI™ (Enterprise Ad-Tech) &rarr;</a>
+          <a href="https://purerpm.com" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300 transition-colors font-bold">⚡ PureRPM™ (Enterprise Ad-Tech) &rarr;</a>
           <a href="https://devreviq.com" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-slate-300 transition-colors">DevRevIQ Corporate</a>
           <Link to="/setup" className="text-emerald-400 hover:text-emerald-300 transition-colors font-bold">🛠️ Tag Setup &amp; Verifier</Link>
           <Link to="/cfo" className="text-cyan-400 hover:text-cyan-300 transition-colors font-bold">🏛️ CFO Playbook &amp; P&amp;L Model</Link>

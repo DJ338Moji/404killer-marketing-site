@@ -89,7 +89,7 @@ export default function Agencies() {
 
         {/* Wholesale Boundary Callout */}
         <div className="mt-6 max-w-xl mx-auto p-3.5 rounded-2xl bg-white/5 border border-white/10 text-xs text-slate-300">
-          <strong className="text-white">Wholesale Policy:</strong> The 20% discount applies strictly to 404 Killer™ subscription licensing (<strong className="text-cyan-400">$239.20/mo</strong> vs $299/mo MSRP). For programmatic ad-block recovery solutions, visit our dedicated enterprise division at <a href="https://adsentinelai.com" target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline font-semibold hover:text-cyan-300">AdSentinel AI™ &rarr;</a>
+          <strong className="text-white">Wholesale Policy:</strong> The 20% discount applies strictly to 404 Killer™ subscription licensing (<strong className="text-cyan-400">$239.20/mo</strong> vs $299/mo MSRP). For programmatic ad-block recovery solutions, visit our dedicated enterprise division at <a href="https://purerpm.com" target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline font-semibold hover:text-cyan-300">PureRPM™ &rarr;</a>
         </div>
       </div>
 

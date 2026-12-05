@@ -186,8 +186,10 @@ export default async function handler(req, res) {
     const asset = data?.asset ? String(data.asset).trim() : '';
     const page = String(data?.page || req.query?.page || '/');
     const siteOrigin = String(data?.site || 'https://404killer.com').replace(/\/+$/, '');
+    const isPureRpmSite = siteOrigin.includes('purerpm.com');
     const isAdSentinelSite = siteOrigin.includes('adsentinelai.com');
-    const siteLabel = isAdSentinelSite ? 'AdSentinelAI.com' : '404killer.com';
+    const siteLabel = isPureRpmSite ? 'PureRPM.com' : (isAdSentinelSite ? 'AdSentinelAI.com' : '404killer.com');
+    const brandHeader = isPureRpmSite ? 'PureRPM™ Executive Radar' : 'AdSentinel™ Executive Radar';
     const referrer = String(data?.referrer || 'Direct / Bookmark').trim();
     const dwellMs = Number(data?.dwellMs || 0);
     const humanVerified = data?.humanVerified === true || data?.humanVerified === 'true';
@@ -199,6 +201,8 @@ export default async function handler(req, res) {
     const ip = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.socket?.remoteAddress || 'Hidden IP';
 
     const ALLOWED_ORIGINS = [
+      'https://purerpm.com',
+      'https://www.purerpm.com',
       'https://adsentinelai.com',
       'https://www.adsentinelai.com',
       'https://404killer.com',
@@ -334,7 +338,7 @@ export default async function handler(req, res) {
     const htmlBody = `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff;">
         <div style="background: #0f172a; padding: 16px 20px; border-radius: 6px; margin-bottom: 20px;">
-          <h2 style="color: ${badgeColor}; margin: 0; font-size: 18px; letter-spacing: -0.5px;">AdSentinel™ Executive Radar</h2>
+          <h2 style="color: ${badgeColor}; margin: 0; font-size: 18px; letter-spacing: -0.5px;">${brandHeader}</h2>
           <p style="color: #94a3b8; margin: 4px 0 0 0; font-size: 13px;">${escapeHtml(headerSubtitle)} &bull; Bots Filtered Out</p>
         </div>
 
