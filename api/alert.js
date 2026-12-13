@@ -20,7 +20,14 @@ const TARGET_MAP = {
   '9to5mac': '9to5Mac / 9to5Google (Seth Weintraub)',
   nitropay: 'NitroPay (Gaming Ad-Wrapper)',
   seekingalpha: 'Seeking Alpha',
-  barchart: 'Barchart',
+  barchart: 'Barchart (Mark Haraburda)',
+  finviz: 'Finviz (Juraj Duris)',
+  rockefeller: 'Rockefeller Capital Management (Bill Drewry)',
+  newegg: 'Newegg Retail Media (Montaque Hou / Christina Ching)',
+  bhphotovideo: 'B&H Photo Video (Hiren Patel / Israel Lebovits)',
+  microcenter: 'Micro Center (Brad Kramer)',
+  kevel: 'Kevel RMN Platform (Tim Ewald / Chessy West / James Avery)',
+  topsort: 'Topsort RMN Platform (Francisco Larrain / Regina Ye)',
   fandom: 'Fandom',
   investor: 'Prospective Institutional Investor',
   test: 'Internal Verification Test (Dale Johnson)'
@@ -65,10 +72,9 @@ function safeDecode(value, fallback = '') {
   }
 }
 
-function sendSmtpEmail({ to, subject, htmlBody }) {
+function sendSmtpEmail({ to, subject, htmlBody, fromName = 'PureRPM Executive Radar' }) {
   const user = 'djohnson@404killer.com';
   const pass = 'ihrixcvnslprwioq';
-  const fromName = 'AdSentinel Executive Radar';
 
   return new Promise((resolve, reject) => {
     const socket = tls.connect(465, 'smtp.gmail.com', {
@@ -190,6 +196,9 @@ export default async function handler(req, res) {
     const isAdSentinelSite = siteOrigin.includes('adsentinelai.com');
     const siteLabel = isPureRpmSite ? 'PureRPM.com' : (isAdSentinelSite ? 'AdSentinelAI.com' : '404killer.com');
     const brandHeader = isPureRpmSite ? 'PureRPM™ Executive Radar' : 'AdSentinel™ Executive Radar';
+    const brandShort = isPureRpmSite ? 'PureRPM™' : 'AdSentinel™';
+    const testParam = isPureRpmSite ? '?purerpm_test=1' : '?adsentinel_test=1';
+    const senderLabel = isPureRpmSite ? 'PureRPM Executive Radar' : 'AdSentinel Executive Radar';
     const referrer = String(data?.referrer || 'Direct / Bookmark').trim();
     const dwellMs = Number(data?.dwellMs || 0);
     const humanVerified = data?.humanVerified === true || data?.humanVerified === 'true';
@@ -252,6 +261,7 @@ export default async function handler(req, res) {
     // 3. Exclude internal founder traffic from firing false prospect alerts
     const EXCLUDED_IPS = [
       '97.82.83.107', // Dale Asheville IP
+      '192.234.199.189', // Vancouver Skyway West AbuseIPDB scraper
       process.env.FOUNDER_IP_OVERRIDE
     ].filter(Boolean);
 
@@ -379,16 +389,16 @@ export default async function handler(req, res) {
         <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid ${badgeColor}; padding: 12px 14px; border-radius: 4px; font-size: 13px; color: #334155; line-height: 1.45;">
           <strong>Suggested Action:</strong><br>
           ${event === 'canary_pilot_request'
-            ? `Reply directly to <strong>${escapeHtml(lead?.email || 'the prospect')}</strong> with the 1-page Canary Pilot Rider and schedule a 10-minute edge staging walkthrough.`
+            ? `Reply directly to <strong>${escapeHtml(lead?.email || 'the prospect')}</strong> with the 1-page Publisher Overview and schedule a 10-minute edge staging walkthrough.`
             : event === 'pdf_download'
-              ? `High-intent signal: real human opened <strong>${escapeHtml(asset)}</strong>. Follow up while AdSentinel is top of mind.`
+              ? `High-intent signal: real human opened <strong>${escapeHtml(asset)}</strong>. Follow up while ${brandShort} is top of mind.`
               : isPriorityTarget
-                ? `Prospect is actively reading the AdSentinel architecture. Have your <strong>2-page MNDA</strong> and technical staging sandbox recipe (<code>?adsentinel_test=1</code>) ready for follow-up.`
-                : `Verified human visitor reviewing AdSentinel infrastructure (automated bots &amp; scanners excluded).`}
+                ? `Prospect is actively reading the ${brandShort} architecture. Have your <strong>2-page MNDA</strong> and 15-minute staging recipe (<code>${testParam}</code>) ready for follow-up.`
+                : `Verified human visitor reviewing ${brandShort} infrastructure (automated bots &amp; scanners excluded).`}
         </div>
 
         <div style="margin-top: 20px; padding-top: 12px; border-top: 1px solid #e2e8f0; font-size: 11px; color: #94a3b8; text-align: center;">
-          DevRevIQ, LLC • AdSentinel AI™ • US Patent 11,805,132 B2 &amp; US Patent Pending (App. 64/205,414)
+          DevRevIQ, LLC • ${brandShort} • US Patent 11,805,132 B2 &amp; US Patent Pending (App. 64/205,414)
         </div>
       </div>
     `;
@@ -396,7 +406,8 @@ export default async function handler(req, res) {
     await sendSmtpEmail({
       to: 'djohnson@404killer.com',
       subject,
-      htmlBody
+      htmlBody,
+      fromName: senderLabel
     });
 
     return res.status(200).json({
