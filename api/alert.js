@@ -26,8 +26,10 @@ const TARGET_MAP = {
   newegg: 'Newegg Retail Media (Montaque Hou / Christina Ching)',
   bhphotovideo: 'B&H Photo Video (Hiren Patel / Israel Lebovits)',
   microcenter: 'Micro Center (Brad Kramer)',
-  kevel: 'Kevel RMN Platform (Tim Ewald / Chessy West / James Avery)',
+  kevel: 'Kevel RMN Platform (Tim Ewald / Thomas Shanahan / James Avery)',
   topsort: 'Topsort RMN Platform (Francisco Larrain / Regina Ye)',
+  koddi: 'Koddi Commerce Media (Nicholas Ward / Nanda Lella)',
+  dgmn: 'Dollar General Media Network (Austin Leonard)',
   fandom: 'Fandom',
   investor: 'Prospective Institutional Investor',
   test: 'Internal Verification Test (Dale Johnson)'
