@@ -30,6 +30,7 @@ const TARGET_MAP = {
   topsort: 'Topsort RMN Platform (Francisco Larrain / Regina Ye)',
   koddi: 'Koddi Commerce Media (Nicholas Ward / Nanda Lella)',
   dgmn: 'Dollar General Media Network (Austin Leonard)',
+  sweetwater: 'Sweetwater (Jason Johnson / Greg Clark / Mike Clem)',
   fandom: 'Fandom',
   investor: 'Prospective Institutional Investor',
   test: 'Internal Verification Test (Dale Johnson)'
