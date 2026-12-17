@@ -21,6 +21,21 @@
             ],
             "destination": "https://partner.mojipass.com/$1",
             "permanent": true
+        },
+        {
+            "source": "/adsentinel",
+            "destination": "https://purerpm.com",
+            "permanent": true
+        },
+        {
+            "source": "/ad-sentinel",
+            "destination": "https://purerpm.com",
+            "permanent": true
+        },
+        {
+            "source": "/pitch-deck.html",
+            "destination": "/",
+            "permanent": true
         }
     ],
     "rewrites": [

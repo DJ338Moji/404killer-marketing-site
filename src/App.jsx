@@ -20,7 +20,6 @@ import Audit from './pages/Audit';
 import Agencies from './pages/Agencies';
 import Cfo from './pages/Cfo';
 import Setup from './pages/Setup';
-import AdSentinel from './pages/AdSentinel';
 import RoiCalculator from './components/RoiCalculator';
 
 const AiAssistant = lazy(() => import('./components/AiAssistant'));
@@ -989,8 +988,6 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/audit" element={<Audit key={location.key} />} />
-          <Route path="/adsentinel" element={<AdSentinel />} />
-          <Route path="/ad-sentinel" element={<AdSentinel />} />
           <Route path="/agencies" element={<Agencies />} />
           <Route path="/cfo" element={<Cfo />} />
           <Route path="/setup" element={<Setup />} />

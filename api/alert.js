@@ -196,12 +196,11 @@ export default async function handler(req, res) {
     const page = String(data?.page || req.query?.page || '/');
     const siteOrigin = String(data?.site || 'https://404killer.com').replace(/\/+$/, '');
     const isPureRpmSite = siteOrigin.includes('purerpm.com');
-    const isAdSentinelSite = siteOrigin.includes('adsentinelai.com');
-    const siteLabel = isPureRpmSite ? 'PureRPM.com' : (isAdSentinelSite ? 'AdSentinelAI.com' : '404killer.com');
-    const brandHeader = isPureRpmSite ? 'PureRPM™ Executive Radar' : 'AdSentinel™ Executive Radar';
-    const brandShort = isPureRpmSite ? 'PureRPM™' : 'AdSentinel™';
-    const testParam = isPureRpmSite ? '?purerpm_test=1' : '?adsentinel_test=1';
-    const senderLabel = isPureRpmSite ? 'PureRPM Executive Radar' : 'AdSentinel Executive Radar';
+    const siteLabel = isPureRpmSite ? 'PureRPM.com' : '404killer.com';
+    const brandHeader = isPureRpmSite ? 'PureRPM™ Executive Radar' : '404 Killer™ Executive Radar';
+    const brandShort = isPureRpmSite ? 'PureRPM™' : '404 Killer™';
+    const testParam = '?purerpm_test=1';
+    const senderLabel = isPureRpmSite ? 'PureRPM Executive Radar' : '404 Killer Executive Radar';
     const referrer = String(data?.referrer || 'Direct / Bookmark').trim();
     const dwellMs = Number(data?.dwellMs || 0);
     const humanVerified = data?.humanVerified === true || data?.humanVerified === 'true';
@@ -215,8 +214,6 @@ export default async function handler(req, res) {
     const ALLOWED_ORIGINS = [
       'https://purerpm.com',
       'https://www.purerpm.com',
-      'https://adsentinelai.com',
-      'https://www.adsentinelai.com',
       'https://404killer.com',
       'https://www.404killer.com'
     ];
@@ -224,7 +221,7 @@ export default async function handler(req, res) {
 
     // 0. Reject GET probes & direct off-site API hits (stops Tencent/AWS/scanner bots)
     if (!forceTest && (req.method !== 'POST' || !hasAllowedOrigin)) {
-      console.log(`[AdSentinel Radar] Suppressed direct/non-POST probe: method=${req.method} origin=${originHeader || 'none'} ip=${ip}`);
+      console.log(`[PureRPM Radar] Suppressed direct/non-POST probe: method=${req.method} origin=${originHeader || 'none'} ip=${ip}`);
       return res.status(200).json({
         success: true,
         ignored: true,
@@ -234,7 +231,7 @@ export default async function handler(req, res) {
 
     // 1. Strict Bot / Crawler / Security Scanner Suppression
     if (!forceTest && (!userAgent || userAgent.length < 12 || BOT_UA_REGEX.test(userAgent))) {
-      console.log(`[AdSentinel Radar] Suppressed bot/scanner UA: ${userAgent} (IP: ${ip})`);
+      console.log(`[PureRPM Radar] Suppressed bot/scanner UA: ${userAgent} (IP: ${ip})`);
       return res.status(200).json({
         success: true,
         ignored: true,
@@ -244,7 +241,7 @@ export default async function handler(req, res) {
 
     // 2. Require client-side human proof on ALL sites & >=2s dwell on page visits
     if (!forceTest && !humanVerified) {
-      console.log(`[AdSentinel Radar] Suppressed unverified hit (no human proof): site=${siteOrigin} ip=${ip}`);
+      console.log(`[PureRPM Radar] Suppressed unverified hit (no human proof): site=${siteOrigin} ip=${ip}`);
       return res.status(200).json({
         success: true,
         ignored: true,
@@ -253,7 +250,7 @@ export default async function handler(req, res) {
     }
 
     if (!forceTest && event === 'page_visit' && dwellMs < 6000) {
-      console.log(`[AdSentinel Radar] Suppressed short-dwell hit (${dwellMs}ms): site=${siteOrigin} ip=${ip}`);
+      console.log(`[PureRPM Radar] Suppressed short-dwell hit (${dwellMs}ms): site=${siteOrigin} ip=${ip}`);
       return res.status(200).json({
         success: true,
         ignored: true,
@@ -269,7 +266,7 @@ export default async function handler(req, res) {
     ].filter(Boolean);
 
     if (!forceTest && EXCLUDED_IPS.includes(ip)) {
-      console.log(`[AdSentinel Radar] Suppressed alert for internal founder IP: ${ip}`);
+      console.log(`[PureRPM Radar] Suppressed alert for internal founder IP: ${ip}`);
       return res.status(200).json({
         success: true,
         ignored: true,
